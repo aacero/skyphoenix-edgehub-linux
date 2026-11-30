@@ -1374,6 +1374,7 @@ WidgetChrome {
                 color: theme.cardBackgroundAlt
                 border.color: theme.cardBorder
                 border.width: 1
+                readonly property real effW: planetsCard.width / Math.max(1.0, theme.textScale || 1.0)
 
                 ColumnLayout {
                     anchors.fill: parent
@@ -1383,7 +1384,7 @@ WidgetChrome {
                     RowLayout {
                         Layout.fillWidth: true
                         Text {
-                            text: (planetsCard.width < 450) ? "🪐 PLANETS" : "🪐 NAKED-EYE PLANETS"
+                            text: (planetsCard.effW < 450) ? "🪐 PLANETS" : "🪐 NAKED-EYE PLANETS"
                             font.pixelSize: theme.fontMinimum
                             font.bold: true
                             color: theme.textSecondary
@@ -1393,7 +1394,7 @@ WidgetChrome {
                             text: "Rise & Set Tonight"
                             font.pixelSize: theme.fontMinimum
                             color: theme.textSecondary
-                            visible: w.roomy
+                            visible: w.roomy && planetsCard.effW >= 420
                         }
                     }
 
@@ -1420,14 +1421,14 @@ WidgetChrome {
 
                                 RowLayout {
                                     anchors.fill: parent
-                                    anchors.leftMargin: theme.spacingSm + 4
-                                    anchors.rightMargin: theme.spacingSm + 4
-                                    spacing: theme.spacingSm
+                                    anchors.leftMargin: (planetsCard.effW < 520) ? theme.spacingSm : (theme.spacingSm + 4)
+                                    anchors.rightMargin: (planetsCard.effW < 520) ? theme.spacingSm : (theme.spacingSm + 4)
+                                    spacing: (planetsCard.effW < 520) ? 6 : theme.spacingSm
 
                                     // Planet symbol & Name
                                     RowLayout {
-                                        spacing: 8
-                                        Layout.preferredWidth: (planetsCard.width < 580) ? 90 : 110
+                                        spacing: (planetsCard.effW < 520) ? 6 : 8
+                                        Layout.preferredWidth: (planetsCard.effW < 580) ? 90 : 110
 
                                         Text {
                                             text: modelData.symbol
@@ -1481,7 +1482,14 @@ WidgetChrome {
                                         Text {
                                             id: statusTxt
                                             anchors.centerIn: parent
-                                            text: (planetsCard.width < 680) ? String(modelData.status).split("·")[0].trim() : modelData.status
+                                            text: {
+                                                if (planetsCard.effW >= 680) return modelData.status
+                                                var s = String(modelData.status).split("·")[0].trim()
+                                                if (s.indexOf("Sets ") === 0) return "Night"
+                                                if (s.indexOf("Rises ") === 0) return "Morning"
+                                                if (planetsCard.effW < 480 && s === "Up all night") return "All night"
+                                                return s
+                                            }
                                             font.pixelSize: theme.fontMinimum
                                             font.bold: (modelData.status.indexOf("Up all night") >= 0 || modelData.status.indexOf("Evening") >= 0)
                                             color: (modelData.status.indexOf("Up all night") >= 0 || modelData.status.indexOf("Evening") >= 0)
@@ -1493,12 +1501,12 @@ WidgetChrome {
 
                                     // Rise & Set times
                                     RowLayout {
-                                        visible: planetsCard.width >= 460
+                                        visible: planetsCard.effW >= 400
                                         spacing: theme.spacingSm
 
                                         RowLayout {
                                             spacing: 3
-                                            visible: modelData.rise !== null
+                                            visible: modelData.rise !== null && (planetsCard.effW >= 540 || modelData.set === null)
                                             Text {
                                                 text: "Rise"
                                                 font.pixelSize: theme.fontCaption
@@ -1513,7 +1521,7 @@ WidgetChrome {
                                         }
 
                                         Text {
-                                            visible: modelData.rise !== null && modelData.set !== null && planetsCard.width >= 500
+                                            visible: modelData.rise !== null && modelData.set !== null && planetsCard.effW >= 540
                                             text: "·"
                                             font.pixelSize: theme.fontCaption
                                             color: theme.textSecondary
@@ -1521,7 +1529,7 @@ WidgetChrome {
 
                                         RowLayout {
                                             spacing: 3
-                                            visible: modelData.set !== null && planetsCard.width >= 500
+                                            visible: modelData.set !== null
                                             Text {
                                                 text: "Set"
                                                 font.pixelSize: theme.fontCaption
@@ -1548,7 +1556,7 @@ WidgetChrome {
                         spacing: theme.spacingSm
 
                         Repeater {
-                            model: (planetsCard.width < 450) ? w.planets.slice(0, 2) : ((planetsCard.width < 650) ? w.planets.slice(0, 3) : ((planetsCard.width < 850) ? w.planets.slice(0, 4) : w.planets))
+                            model: (planetsCard.effW < 450) ? w.planets.slice(0, 2) : ((planetsCard.effW < 650) ? w.planets.slice(0, 3) : ((planetsCard.effW < 850) ? w.planets.slice(0, 4) : w.planets))
 
                             ColumnLayout {
                                 Layout.fillWidth: true
@@ -1571,7 +1579,7 @@ WidgetChrome {
                                         elide: Text.ElideRight
                                     }
                                     Text {
-                                        visible: planetsCard.width >= 380 && modelData.constellation !== undefined && String(modelData.constellation).length > 0
+                                        visible: planetsCard.effW >= 380 && modelData.constellation !== undefined && String(modelData.constellation).length > 0
                                         text: "· " + modelData.constellation
                                         font.pixelSize: theme.fontMinimum
                                         color: theme.catServices
@@ -1581,8 +1589,12 @@ WidgetChrome {
 
                                 Text {
                                     text: {
-                                        var s = (planetsCard.width < 600) ? String(modelData.status).split("·")[0].trim() : String(modelData.status)
-                                        if (planetsCard.width < 340 && s === "Up all night") return "All night"
+                                        var s = (planetsCard.effW < 600) ? String(modelData.status).split("·")[0].trim() : String(modelData.status)
+                                        if (planetsCard.effW < 600) {
+                                            if (s.indexOf("Sets ") === 0) s = "Night"
+                                            else if (s.indexOf("Rises ") === 0) s = "Morning"
+                                        }
+                                        if (planetsCard.effW < 380 && s === "Up all night") return "All night"
                                         return s
                                     }
                                     font.pixelSize: theme.fontMinimum
@@ -1591,7 +1603,7 @@ WidgetChrome {
                                 }
 
                                 Text {
-                                    visible: planetsCard.width > 500 && modelData.set !== null
+                                    visible: planetsCard.effW > 500 && modelData.set !== null
                                     text: "Set " + w.formatTime(modelData.set)
                                     font.pixelSize: theme.fontMinimum
                                     color: theme.textSecondary
