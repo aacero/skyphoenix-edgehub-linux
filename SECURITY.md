@@ -6,7 +6,8 @@ Only published versions listed below receive security fixes.
 
 | Version | Supported |
 |---------|-----------|
-| 1.1.2 | No (unreleased) |
+| 1.1.3 | No (unreleased) |
+| 1.1.2 | No |
 | 1.1.1 | No |
 | 1.1.0 | No |
 | 1.0.0 | Yes |

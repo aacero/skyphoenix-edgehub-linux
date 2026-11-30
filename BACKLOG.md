@@ -6,7 +6,7 @@
 
 ---
 
-## Now — v1.1.3 Scope
+## Now — v1.1.4 Scope
 
 - [ ] **Tiling Window Manager / Workspace Targeting (`hyprctl` / `swaymsg`)**:
   - Support triggering workspace navigation or window focus on Wayland tiling window managers directly from touch macro tiles or widgets.
@@ -22,6 +22,21 @@
   - **Graphics & Layout Fix (Quotation Marks)**:
     - Resolve unbalanced quote styling in `ui/qml/widgets/QuoteWidget.qml` where an oversized opening quote (`“`) is displayed without a corresponding closing quote (`”`).
     - Harmonize quotation glyph geometry across size classes (`compact`, `wide`, `tall`, `full`) for balanced, symmetrical quotation presentation.
+
+---
+
+## Completed in v1.1.3
+
+- [x] **v1.1.3 Release Execution & Distribution**:
+  - [x] Version bump to `1.1.3` in `CMakeLists.txt`, `core/Cargo.toml`, and lockfiles.
+  - [x] Update `CHANGELOG.md`, `RELEASE_NOTES.md`, AppStream metainfo, and release metadata contracts.
+  - [x] Tag release `v1.1.3` and publish GitHub release with distribution artifacts.
+- [x] **Supply-Chain Security (`RUSTSEC-2026-0620`)**:
+  - [x] Upgraded `ed25519-dalek` to `3.0.0` (`curve25519-dalek 5.1.0`) and `sha2` to `0.11.0` while preserving Rust `1.86.0` MSRV, and regenerated third-party legal notices (`084f948`).
+- [x] **Widget & UI Fixes**:
+  - [x] **Humble Books Next.js RSC Flight Parsing**: Added React Server Components Flight payload extraction and refined genre classifiers (`2f1b998`).
+  - [x] **Grafana Micro-Tile & Y-Axis Legibility**: Preserved machine header and inline value on micro tiles and improved Y-axis legibility (`a891379`).
+  - [x] **Habit & Sky Tonight Compositor Legibility**: Resolved text clipping and font line-height overflow across font choices in the compositor suite (`7fc00eb`).
 
 ---
 

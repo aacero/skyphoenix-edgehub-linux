@@ -9,6 +9,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-11-30
+
+### Fixed
+
+- **Humble Books Next.js RSC Flight payload parsing** — Added Next.js App Router React Server Components (`self.__next_f.push`) Flight stream parser alongside legacy `#landingPage-json-data` parsing so Humble Bundle book feeds continue to resolve after upstream site changes, and refined genre classification heuristics (`2f1b998`).
+- **Grafana micro-tile header & Y-axis legibility** — Preserved the machine/series header and live inline value on micro (`1x1`) Grafana tiles and improved Y-axis label contrast and legibility across compact and wide layouts (`a891379`).
+- **Habit and Sky Tonight compositor legibility & clipping** — Resolved text clipping and font line-height overflow in Habit Streak and The Sky Tonight widgets across system, Atkinson Hyperlegible, and Lexend font stacks (`7fc00eb`).
+
+### Security
+
+- **Upgraded `curve25519-dalek` to `5.1.0` (`RUSTSEC-2026-0620`)** — Upgraded `ed25519-dalek` to `3.0.0` (`curve25519-dalek 5.1.0`) and `sha2` to `0.11.0` while preserving the Rust `1.86.0` MSRV, resolving `RUSTSEC-2026-0620` in `cargo-deny` supply-chain audits and refreshing lockfile-derived third-party notices (`084f948`).
+
 ## [1.1.2] - 2026-11-03
 
 ### Fixed
