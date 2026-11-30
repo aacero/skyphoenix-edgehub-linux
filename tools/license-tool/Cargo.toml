@@ -18,5 +18,5 @@ path = "src/main.rs"
 # Reuse the app's EXACT base64url so a minted key encodes identically to what the
 # verifier decodes - no risk of a subtly different encoding rejecting real keys.
 xeneon-core = { path = "../../core" }
-ed25519-dalek = { version = "2", default-features = false, features = ["std"] }
+ed25519-dalek = { version = "3", default-features = false, features = ["alloc", "zeroize"] }
 getrandom = "0.2"
