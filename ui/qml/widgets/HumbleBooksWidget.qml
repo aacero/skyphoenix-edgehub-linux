@@ -863,8 +863,9 @@ WidgetChrome {
     }
 
     Component.onDestruction: {
+        w._seq++
         tierResolveTimer.stop()
-        if (_xhr) _xhr.abort()
+        if (_xhr) { try { _xhr.abort() } catch (e) {} w._xhr = null }
         if (w._hub().releaseSharedProvider)
             w._hub().releaseSharedProvider(w.sharedKind, w.sharedKey, w, "")
     }
@@ -937,7 +938,7 @@ WidgetChrome {
 
     Component.onCompleted: {
         _syncShared()
-        if (w.bundles.length === 0) w.refresh(false)
+        if (w.active && w.bundles.length === 0) w.refresh(false)
     }
 
     // Refresh on tick intervals matching pollHours

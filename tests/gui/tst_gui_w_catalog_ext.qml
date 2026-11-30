@@ -25,6 +25,7 @@ Item {
         anchors.left: parent.left
         anchors.top: parent.top
         width: 696; height: 818
+        active: false
         widgetFile: ""
     }
 
@@ -43,6 +44,7 @@ Item {
             wh.width = w
             wh.height = h
             wh.expanded = false
+            wh.active = false
             if (wh.widgetFile !== file) {
                 wh.widgetFile = file
                 tryVerify(function () { return wh.ready }, 6000, "widget " + file + " loaded")
@@ -53,7 +55,6 @@ Item {
             wh.item.sizeClass = cls
             wh.item.accentName = ""
             wh.item.cardBackdrop = "none"
-            wh.item.active = false
             if (wh.item.hasOwnProperty("nowMsOverride"))
                 wh.item.nowMsOverride = 1790632800000 // 2026-09-28T22:00:00Z
             wait(50)

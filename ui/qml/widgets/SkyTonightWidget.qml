@@ -389,6 +389,7 @@ WidgetChrome {
     property string observingDateLabel: ""
     property var _fxhr: null
     property int _fseq: 0
+    property bool _alive: true
 
     // Temperature, dew point, frost, and wind metrics
     property string _tempUnitOverride: ""
@@ -680,6 +681,7 @@ WidgetChrome {
     }
 
     function refresh() {
+        if (!w._alive) return
         if (!w.locationConfigured) {
             w.errorText = "Set location"
             w.cloudLoaded = false
@@ -696,13 +698,13 @@ WidgetChrome {
             timeout: 8000,
             xhrFactory: w.xhrFactory,
             onDone: function(status, body) {
-                if (seq !== w._fseq) return
+                if (!w || !w._alive || seq !== w._fseq || typeof w._applyCloudData !== "function") return
                 w._fxhr = null
                 w.loading = false
                 w._applyCloudData(body)
             },
             onError: function(reason) {
-                if (seq !== w._fseq) return
+                if (!w || !w._alive || seq !== w._fseq) return
                 w._fxhr = null
                 w.loading = false
                 w.errorText = reason === "timeout" ? "Timed out"
@@ -721,7 +723,7 @@ WidgetChrome {
     property int _geocodeSeq: 0
 
     function geocode(name) {
-        if (!name || !name.trim().length) return
+        if (!w._alive || !name || !name.trim().length) return
         if (_geocodeXhr) { try { _geocodeXhr.abort() } catch (e) {} _geocodeXhr = null }
         geocoding = true
         geocodeError = ""
@@ -732,7 +734,7 @@ WidgetChrome {
             timeout: 8000,
             xhrFactory: w.xhrFactory,
             onDone: function(status, body) {
-                if (seq !== _geocodeSeq) return
+                if (!w || !w._alive || seq !== _geocodeSeq) return
                 _geocodeXhr = null
                 geocoding = false
                 try {
@@ -755,7 +757,7 @@ WidgetChrome {
                 }
             },
             onError: function(reason) {
-                if (seq !== _geocodeSeq) return
+                if (!w || !w._alive || seq !== _geocodeSeq) return
                 _geocodeXhr = null
                 geocoding = false
                 geocodeError = reason === "offline" ? "Offline" : "Lookup failed"
@@ -769,7 +771,7 @@ WidgetChrome {
     Timer {
         id: pollTimer
         interval: 60000 // Check every minute
-        running: w.locationConfigured
+        running: w.active && w.locationConfigured
         repeat: true
         onTriggered: {
             if (w.active) {
@@ -785,11 +787,19 @@ WidgetChrome {
             if (!cloudLoaded || age >= 900000) refresh()
         }
     }
-    onLatChanged: if (locationConfigured) refresh()
-    onLonChanged: if (locationConfigured) refresh()
+    onLatChanged: if (active && locationConfigured) refresh()
+    onLonChanged: if (active && locationConfigured) refresh()
 
     Component.onCompleted: {
-        if (locationConfigured) refresh()
+        if (active && locationConfigured) refresh()
+    }
+
+    Component.onDestruction: {
+        w._alive = false
+        w._fseq++
+        w._geocodeSeq++
+        if (w._fxhr) { try { w._fxhr.abort() } catch (e) {} w._fxhr = null }
+        if (w._geocodeXhr) { try { w._geocodeXhr.abort() } catch (e) {} w._geocodeXhr = null }
     }
 
     // ── Main UI Layout ──────────────────────────────────────────────────────
