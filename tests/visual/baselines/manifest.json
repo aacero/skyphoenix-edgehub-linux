@@ -124,8 +124,8 @@
       "kind": "widget",
       "sha256": "dcdbb01ee75505470e5de99cf5c16129eb0062c4b7a74922328970836632b2bf",
       "source": "wtime_moon_size_portrait-1x1.png",
-      "width": 696,
-      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f"
+      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f",
+      "width": 696
     },
     {
       "crop": null,
@@ -173,8 +173,9 @@
       "height": 818,
       "id": "widget-habit",
       "kind": "widget",
-      "sha256": "77f76c3c5416e050a6233efbccd84e5def2236329b71adaefd524d0bc4bdfab0",
+      "sha256": "1307daf52a5837eb172b16d56f878b3a186401eab34399584c49993c349ff311",
       "source": "foc_habit_size_portrait-1x1.png",
+      "source_commit": "3bfd1cb6d884174134a279a3ce1f7a714e15de25",
       "width": 696
     },
     {
@@ -360,8 +361,8 @@
       "kind": "widget",
       "sha256": "a501d4ad4a3d97c0bbcb34cef17aca37b67207b425759a8fe566ec9266f1f453",
       "source": "wext_grafana_portrait-1x1.png",
-      "width": 696,
-      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f"
+      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f",
+      "width": 696
     },
     {
       "crop": null,
@@ -369,10 +370,10 @@
       "height": 818,
       "id": "widget-skytonight",
       "kind": "widget",
-      "sha256": "9970fafaa8f95c4916ffebe500ee69c97786455e386a5f1ab837fca2e8f9702b",
+      "sha256": "fd54d8d7e5dc456ad03a07764390312916e69cc70dd14bbd7bb9437f4f341f9c",
       "source": "wext_skytonight_portrait-1x1.png",
-      "width": 696,
-      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f"
+      "source_commit": "3bfd1cb6d884174134a279a3ce1f7a714e15de25",
+      "width": 696
     },
     {
       "crop": null,
@@ -392,8 +393,8 @@
       "kind": "preset",
       "sha256": "44dd630ef0bd9898a69db51e72123e1bfb642a78ce090278790f53cc5a6b72fd",
       "source": "shellpreset_append_ambient.png",
-      "width": 2560,
-      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f"
+      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f",
+      "width": 2560
     },
     {
       "crop": null,
@@ -403,8 +404,8 @@
       "kind": "preset",
       "sha256": "d8effcc3be094caf05262badd866d0c91cbd68ae709bf24ce8dcf4e252ab2ab9",
       "source": "shellpreset_append_analyst.png",
-      "width": 2560,
-      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f"
+      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f",
+      "width": 2560
     },
     {
       "crop": null,
@@ -414,8 +415,8 @@
       "kind": "preset",
       "sha256": "daefe725d252f7087eb63b8c05de94c069c6573ed821b94f621df0586b19c2a4",
       "source": "shellpreset_append_calm-focus.png",
-      "width": 2560,
-      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f"
+      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f",
+      "width": 2560
     },
     {
       "crop": null,
@@ -425,8 +426,8 @@
       "kind": "preset",
       "sha256": "27781503d6802fbb9cc73376110bd02b59f27b6cbcb07a97b6058fddc6fa79c0",
       "source": "shellpreset_append_creator.png",
-      "width": 2560,
-      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f"
+      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f",
+      "width": 2560
     },
     {
       "crop": null,
@@ -436,8 +437,8 @@
       "kind": "preset",
       "sha256": "a4f06c936ce79424355b358e0afad90846bd7e9ecd38c91e27311d5af5a8d395",
       "source": "shellpreset_append_day-plan.png",
-      "width": 2560,
-      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f"
+      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f",
+      "width": 2560
     },
     {
       "crop": null,
@@ -447,8 +448,8 @@
       "kind": "preset",
       "sha256": "a919b116111229e1c1967ec9e66e7400e0f51d39c6615e5911c34ba27d75aee7",
       "source": "shellpreset_append_developer.png",
-      "width": 2560,
-      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f"
+      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f",
+      "width": 2560
     },
     {
       "crop": null,
@@ -458,8 +459,8 @@
       "kind": "preset",
       "sha256": "03bcec90f7022080e7b05a4940004ccef19c0e2a766d543e9d4e2e2b31fca710",
       "source": "shellpreset_append_enterprise.png",
-      "width": 2560,
-      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f"
+      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f",
+      "width": 2560
     },
     {
       "crop": null,
@@ -469,8 +470,8 @@
       "kind": "preset",
       "sha256": "aed65b85c088beff5123b23dbdd4016e865e1fd9a064406a0961a8a448aa5c17",
       "source": "shellpreset_append_gaming.png",
-      "width": 2560,
-      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f"
+      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f",
+      "width": 2560
     },
     {
       "crop": null,
@@ -480,8 +481,8 @@
       "kind": "preset",
       "sha256": "31f4847c25d637f04aa23c956928bd34669fa00cb7f3a5da276708e290186ddf",
       "source": "shellpreset_append_health.png",
-      "width": 2560,
-      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f"
+      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f",
+      "width": 2560
     },
     {
       "crop": null,
@@ -491,8 +492,8 @@
       "kind": "preset",
       "sha256": "11f7aef822d2516b48aa554d8f6392e374c2f56304e16766c49dac484d82f4c1",
       "source": "shellpreset_append_home-ambient.png",
-      "width": 2560,
-      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f"
+      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f",
+      "width": 2560
     },
     {
       "crop": null,
@@ -502,8 +503,8 @@
       "kind": "preset",
       "sha256": "f9ee15455adb6970799d2ba27966e1bdcebf4df9bf0301f53e26f210d8a263cb",
       "source": "shellpreset_append_homelab.png",
-      "width": 2560,
-      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f"
+      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f",
+      "width": 2560
     },
     {
       "crop": null,
@@ -513,8 +514,8 @@
       "kind": "preset",
       "sha256": "bb9ddba3e7160c062c49d57ea9e4a83de79a0069e40e30bccf00a840ebdabeb0",
       "source": "shellpreset_append_minimal.png",
-      "width": 2560,
-      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f"
+      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f",
+      "width": 2560
     },
     {
       "crop": null,
@@ -524,8 +525,8 @@
       "kind": "preset",
       "sha256": "aa75785660f3cae37b5486f147b79881e1e7b0be03e1f9c1f82ef192f0142eca",
       "source": "shellpreset_append_notes-streak.png",
-      "width": 2560,
-      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f"
+      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f",
+      "width": 2560
     },
     {
       "crop": null,
@@ -535,8 +536,8 @@
       "kind": "preset",
       "sha256": "a61841dde7f2ad660232ffe61c7962205e8fcc1fe90301b0b7ce530a7d3fca3d",
       "source": "shellpreset_append_productivity.png",
-      "width": 2560,
-      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f"
+      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f",
+      "width": 2560
     },
     {
       "crop": null,
@@ -546,8 +547,8 @@
       "kind": "preset",
       "sha256": "aa719ee30dd1b566d5b5fa99941d74c904dd70893d2badac8ae17e97901d15dd",
       "source": "shellpreset_append_remote-work.png",
-      "width": 2560,
-      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f"
+      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f",
+      "width": 2560
     },
     {
       "crop": null,
@@ -557,8 +558,8 @@
       "kind": "preset",
       "sha256": "8282255e9b96c4cbf695384e6ae88072e153942d2955d2b9ed1e2e67e17a3a0d",
       "source": "shellpreset_append_study.png",
-      "width": 2560,
-      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f"
+      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f",
+      "width": 2560
     },
     {
       "crop": null,
@@ -568,8 +569,8 @@
       "kind": "preset",
       "sha256": "d5fc5fe3e81df67b9934965ff64ca8c0acb9eefc745d47ece8816b7fcb5dd360",
       "source": "shellpreset_append_system-io.png",
-      "width": 2560,
-      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f"
+      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f",
+      "width": 2560
     },
     {
       "crop": null,
@@ -579,8 +580,8 @@
       "kind": "preset",
       "sha256": "02b4930cd84f14c0850a0dc1873130e3563f8720ea5663f3556b7025210df5dd",
       "source": "shellpreset_append_system-monitor.png",
-      "width": 2560,
-      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f"
+      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f",
+      "width": 2560
     },
     {
       "crop": null,
@@ -590,8 +591,8 @@
       "kind": "preset",
       "sha256": "b718912e36c30b17f6d5233c6e17e1a6fe546120e88b598d486d40aa58cb53de",
       "source": "shellpreset_append_trading-desk.png",
-      "width": 2560,
-      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f"
+      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f",
+      "width": 2560
     },
     {
       "crop": null,
@@ -601,10 +602,10 @@
       "kind": "orientation",
       "sha256": "ad5c9cc222ca3f3c899df8e6e194ecb2795a8bf521f5be31d2e8538133f73eee",
       "source": "shellpreset_append_landscape.png",
-      "width": 2560,
-      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f"
+      "source_commit": "bd78eeebbf252fa645d9138eda132d756d49cc0f",
+      "width": 2560
     }
   ],
-  "source_commit": "4c2292274da091fc3fd5f4bcfe66534352692e57",
+  "source_commit": "3bfd1cb6d884174134a279a3ce1f7a714e15de25",
   "version": 1
 }
