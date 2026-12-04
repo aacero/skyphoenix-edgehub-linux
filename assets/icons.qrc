@@ -80,5 +80,6 @@
         <file alias="skytonight.svg">icons/skytonight.svg</file>
         <file alias="quickactions.svg">icons/sparkle.svg</file>
         <file alias="humblebooks.svg">icons/humblebooks.svg</file>
+        <file alias="strata.svg">icons/strata.svg</file>
     </qresource>
 </RCC>

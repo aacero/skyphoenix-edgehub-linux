@@ -61,6 +61,12 @@ QtObject {
         { type: "systems",      title: "Systems",    category: "System", source: "qrc:/qml/SystemsWidget.qml",
           defaults: { hosts: "localhost:9100", defaultPort: 9100, pollSec: 10, warnCpu: 85, warnRam: 85, warnDisk: 90 },
           sizes: ["0.5x0.5", "0.5x1", "1x0.5", "1x1", "1x1.5", "1x2", "1x3"], dflt: "1x1" },
+        // Rich LLM inference & GPU/GTT telemetry dashboard (inspired by strata-tui).
+        // Starts at 1x1.5 (two side-by-side dedicated nodes on a 2560x720 panel) and
+        // scales up to 1x3 full-screen panoramic or multi-server Fleet Overview.
+        { type: "strata",       title: "Strata Monitor", category: "System", source: "qrc:/qml/StrataWidget.qml",
+          defaults: { servers: "", pollSec: 2, apiKey: "", gpuAgentToken: "", showLiveTail: true, showRequests: true },
+          sizes: ["1x1.5", "1x2", "1x3"], dflt: "1x1.5" },
         { type: "quickactions", title: "Quick Actions", category: "System", source: "qrc:/qml/QuickActionsWidget.qml",
           defaults: { showStatusBanner: true },
           sizes: ["0.5x1", "1x0.5", "1x1", "1x1.5", "1x2"], dflt: "1x1" },
@@ -215,6 +221,7 @@ QtObject {
         "media": "Now Playing - controls Spotify, YouTube Music, or any player on this machine.",
         "quote": "A fresh bit of motivation each day.",
         "systems": "Live CPU, memory, disk, load, uptime and network throughput across your systems via Prometheus node_exporter.",
+        "strata": "Live Strata LLM inference telemetry: decode and prefill tok/s, GTT/VRAM hardware metrics, live trend sparklines, speculation & KV cache health, output tail, and multi-server fleet overview.",
         "grafana": "Real-time time-series telemetry charts querying Prometheus or Grafana endpoints directly with hardware-accelerated vector rendering and interactive touch scrubbing.",
         "skytonight": "Tonight's observing forecast, twilight dark-sky window, cloud cover, and moon phase for stargazers.",
         "quickactions": "Host action cards with live Ping latency checks and instant one-tap SSH and Mosh interactive terminal sessions.",

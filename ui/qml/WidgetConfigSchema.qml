@@ -994,6 +994,30 @@ QtObject {
                   + "Parses bundle metadata directly without trackers or personal credentials. "
                   + "Tap any bundle card to view details or visit the bundle.") ] }
 
+        case "strata": return { sections: [
+            { title: "Strata Servers", cols: 1, fields: [
+                { key: "servers", label: "Servers (one per line)", type: "textarea",
+                  placeholder: "alpaca | http://alpaca:8080 | http://alpaca:9101\nllama | http://llama:8080 | http://llama:9101",
+                  dflt: "",
+                  help: "One server per line: Name | Strata URL | GPU Agent URL (optional). A single server opens directly in dedicated Node View; two or more servers enable Fleet Overview with 1-tap drill-in." },
+                { type: "action", actionLabel: "Test connection", action: "testConnection",
+                  help: "Polls each configured Strata server and GPU agent once and updates the live preview." } ] },
+            { title: "Authentication (HTTPS only)", cols: 2,
+              desc: "Optional Bearer tokens. For security, tokens are only sent over HTTPS endpoints.", fields: [
+                { key: "apiKey", label: "Strata API key", type: "secret", placeholder: "(optional)", dflt: "",
+                  help: "Optional Bearer token sent to Strata endpoints (/metrics, /status, /v1/telemetry)." },
+                { key: "gpuAgentToken", label: "GPU agent token", type: "secret", placeholder: "(optional)", dflt: "",
+                  help: "Optional Bearer token sent to remote strata-gpu-agent (/gpu) endpoints." } ] },
+            { title: "Polling & Panels", cols: 1, fields: [
+                { key: "pollSec", label: "Refresh every", type: "slider", min: 1, max: 30, step: 1, suffix: " s", dflt: 2,
+                  help: "Polling interval for live Strata metrics, status, and GPU hardware sensors." },
+                { key: "showLiveTail", label: "Show live output tail", type: "toggle", dflt: true,
+                  help: "Displays the live streaming output tail panel from /status." },
+                { key: "showRequests", label: "Show recent requests", type: "toggle", dflt: true,
+                  help: "Displays the recent completed requests panel with finish reason and tok/s." } ] },
+            titleSection("Strata Monitor"),
+            about("Monitors live Strata LLM inference servers: decode & prefill throughput, unified GTT/VRAM & GPU power/thermals, sparkline trends, speculation accept rate, KV conversation cache, live output tail, and multi-server fleet overview.") ] }
+
         default: return { sections: [ titleSection(type) ] }
         }
     }

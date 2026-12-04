@@ -12,7 +12,7 @@ import "GuiUtil.js" as G
 // ─────────────────────────────────────────────────────────────────────────
 Item {
     id: root
-    width: 1200; height: 1000
+    width: 1400; height: 1000
 
     Rectangle {
         anchors.fill: parent
@@ -177,6 +177,78 @@ Item {
             var img = snap(wh.item, "humblebooks_portrait-1x1")
             compare(img.width, 696)
             compare(img.height, 818)
+        }
+
+        function test_strata_landscape_1x1_5() {
+            var it = prep("StrataWidget.qml", 1264, 612, "wide", {
+                servers: "alpaca | http://alpaca:8080 | http://alpaca:9101",
+                pollSec: 3600,
+                showLiveTail: true,
+                showRequests: true
+            })
+            it.loading = false
+            it.paused = false
+            var sn = it.makeEmptySnapshot({ name: "alpaca", url: "http://alpaca:8080", gpuAgentUrl: "http://alpaca:9101" })
+            sn.online = true
+            sn.state = "decode"
+            sn.busy = true
+            sn.model = "Qwen3.5-397B-A17B"
+            sn.version = "strata 0.4.2"
+            sn.context = 131072
+            sn.kvQuant = "q8_0"
+            sn.drafting = "mtp"
+            sn.tokS = 44.6
+            sn.tokSMean = 41.8
+            sn.prefillTokS = 624.5
+            sn.promptTokens = 8420
+            sn.reusedTokens = 6100
+            sn.generated = 512
+            sn.maxTokens = 4096
+            sn.queued = 1
+            sn.elapsedS = 11.5
+            sn.uptimeS = 86400
+            sn.tail = "Speculative MTP verification active across parked KV slots..."
+            sn.gpuName = "Radeon 8060S (Strix Halo)"
+            sn.gpuUtil = 94
+            sn.gpuTemp = 69
+            sn.gpuPower = 96
+            sn.gpuSclkMhz = 2650
+            sn.memMode = "gtt"
+            sn.gttUsedGib = 91.4
+            sn.gttTotalGib = 112.0
+            sn.ramUsedGib = 98.2
+            sn.ramTotalGib = 128.0
+            sn.cpuPct = 24
+            sn.diskReadMb = 12
+            sn.diskWriteMb = 1
+            sn.draftsOffered = 2400
+            sn.draftsAccepted = 1760
+            sn.convCacheEnabled = true
+            sn.convCacheSlots = 4
+            sn.convCacheParked = 2
+            sn.convCacheUsedMib = 16384
+            sn.convCacheBudgetMib = 32768
+            sn.convCachePromptTokens = 92000
+            sn.convCacheReusedTokens = 71000
+            sn.totalRequests = 64
+            sn.totalPromptTokens = 284000
+            sn.totalOutputTokens = 49200
+            sn.expertSlots = 128
+            sn.histTokS = [31, 36, 40, 42, 41, 45, 43, 46, 44.6]
+            sn.histPrefill = [520, 560, 590, 610, 624.5]
+            sn.histGpuUtil = [72, 84, 91, 95, 93, 94]
+            sn.histGpuPower = [74, 86, 92, 98, 95, 96]
+            sn.recentRequests = [
+                { id: "r1", finish: "stop", promptTokens: 4200, reused: 3100, outputTokens: 320, decodeTokS: 43.2, durationS: 7.4, hitRate: 0.74 },
+                { id: "r2", finish: "stop", promptTokens: 1850, reused: 1200, outputTokens: 210, decodeTokS: 45.1, durationS: 4.8, hitRate: 0.65 }
+            ]
+            it.selectedIndex = 0
+            it.snapshots = [sn]
+            wait(80)
+            verify(it.visible, "strata widget visible")
+            var img = snap(wh.item, "strata_landscape-1x1.5")
+            compare(img.width, 1264)
+            compare(img.height, 612)
         }
     }
 }

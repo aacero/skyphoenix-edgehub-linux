@@ -144,15 +144,24 @@ Item {
         }
 
         // The baseline is the contract: a widget that cannot render the size a fresh
-        // instance is placed at is a bug, so it must be declared by EVERY entry.
+        // instance is placed at is a bug, so it must be declared by EVERY entry
+        // except explicitly pinned high-density widgets whose minimum size is above 1x1.
         function test_every_entry_supports_the_baseline() {
+            var aboveBaseline = []
             for (var i = 0; i < catalog.items.length; i++) {
                 var it = catalog.items[i]
-                verify(it.sizes.indexOf(sz.baseline) >= 0,
-                       it.type + " declares the " + sz.baseline + " baseline")
+                if (it.sizes.indexOf(sz.baseline) < 0) {
+                    aboveBaseline.push(it.type)
+                    compare(catalog.supports(it.type, it.dflt), true,
+                            it.type + " supports() its declared default " + it.dflt)
+                    continue
+                }
                 compare(catalog.supports(it.type, sz.baseline), true,
                         it.type + " supports() the baseline")
             }
+            aboveBaseline.sort()
+            compare(aboveBaseline.join(","), "strata",
+                    "only explicitly reviewed high-density widgets may omit the 1x1 baseline")
         }
 
         // No entry declares a size it has no content for. 1x3 is the WHOLE screen -
@@ -163,7 +172,7 @@ Item {
             for (var i = 0; i < catalog.items.length; i++)
                 if (catalog.items[i].sizes.indexOf("1x3") >= 0) full.push(catalog.items[i].type)
             full.sort()
-            compare(full.join(","), "kpi,notes,systems,tasks",
+            compare(full.join(","), "kpi,notes,strata,systems,tasks",
                     "only genuinely unbounded/billboard content declares the full screen")
         }
 

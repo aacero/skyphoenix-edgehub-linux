@@ -548,6 +548,15 @@ Item {
             }
         case "humblebooks":
             return { category: "all", pollHours: 2 }
+        case "strata":
+            return {
+                servers: maximum
+                    ? "alpaca | http://alpaca:8080 | http://alpaca:9101\nllama | http://llama:8080 | http://llama:9101\ncobra | http://cobra:8080"
+                    : "alpaca | http://alpaca:8080 | http://alpaca:9101",
+                pollSec: 10,
+                showLiveTail: true,
+                showRequests: true
+            }
         default:
             return ({})
         }
@@ -613,6 +622,85 @@ Item {
                     blurb: "Classic science fiction masterpieces."
                 }
             ]
+        } else if (type === "strata") {
+            item.loading = false
+            item.paused = false
+            var baseSnap = item.makeEmptySnapshot({ name: "alpaca", url: "http://alpaca:8080", gpuAgentUrl: "http://alpaca:9101" })
+            if (error) {
+                baseSnap.online = false
+                baseSnap.state = "offline"
+                baseSnap.error = "Connection refused to http://alpaca:8080/metrics"
+                item.selectedIndex = 0
+                item.snapshots = [baseSnap]
+            } else {
+                baseSnap.online = true
+                baseSnap.state = "decode"
+                baseSnap.busy = true
+                baseSnap.model = longContent ? "Qwen3.5-397B-A17B-Instruct-MXFP4-LongModelName" : "Qwen3.5-397B-A17B"
+                baseSnap.version = "strata 0.4.2"
+                baseSnap.context = 131072
+                baseSnap.kvQuant = "q8_0"
+                baseSnap.drafting = "mtp"
+                baseSnap.tokS = maximum ? 142.8 : 44.6
+                baseSnap.tokSMean = 41.2
+                baseSnap.prefillTokS = maximum ? 1280.0 : 624.5
+                baseSnap.promptTokens = 8420
+                baseSnap.reusedTokens = 6100
+                baseSnap.generated = 512
+                baseSnap.maxTokens = 4096
+                baseSnap.queued = maximum ? 4 : 1
+                baseSnap.elapsedS = 12.4
+                baseSnap.uptimeS = 86400
+                baseSnap.tail = longContent
+                    ? "Implementing speculative multi-token prediction verification across active KV cache slots with zero copy overhead."
+                    : "Streaming output tokens from Strata engine..."
+                baseSnap.gpuName = longContent ? "AMD Radeon 8060S Integrated Strix Halo Graphics" : "Radeon 8060S"
+                baseSnap.gpuUtil = 94
+                baseSnap.gpuTemp = 69
+                baseSnap.gpuPower = 96
+                baseSnap.gpuSclkMhz = 2650
+                baseSnap.memMode = "gtt"
+                baseSnap.gttUsedGib = 91.4
+                baseSnap.gttTotalGib = 112.0
+                baseSnap.ramUsedGib = 98.2
+                baseSnap.ramTotalGib = 128.0
+                baseSnap.cpuPct = 28
+                baseSnap.diskReadMb = 14
+                baseSnap.diskWriteMb = 2
+                baseSnap.draftsOffered = 2400
+                baseSnap.draftsAccepted = 1760
+                baseSnap.convCacheEnabled = true
+                baseSnap.convCacheSlots = 4
+                baseSnap.convCacheParked = 2
+                baseSnap.convCacheUsedMib = 16384
+                baseSnap.convCacheBudgetMib = 32768
+                baseSnap.convCachePromptTokens = 92000
+                baseSnap.convCacheReusedTokens = 71000
+                baseSnap.totalRequests = 64
+                baseSnap.totalPromptTokens = 284000
+                baseSnap.totalOutputTokens = 49200
+                baseSnap.expertSlots = 128
+                baseSnap.histTokS = [32, 38, 41, 44, 42, 46, 45, 44.6]
+                baseSnap.histPrefill = [520, 580, 610, 624.5]
+                baseSnap.histGpuUtil = [78, 86, 92, 95, 94]
+                baseSnap.histGpuPower = [74, 88, 94, 98, 96]
+                baseSnap.recentRequests = [
+                    { id: "r1", finish: "stop", promptTokens: 4200, reused: 3100, outputTokens: 320, decodeTokS: 43.2, durationS: 7.4, hitRate: 0.74 },
+                    { id: "r2", finish: "stop", promptTokens: 1850, reused: 1200, outputTokens: 210, decodeTokS: 45.1, durationS: 4.8, hitRate: 0.65 },
+                    { id: "r3", finish: "length", promptTokens: 6100, reused: 4800, outputTokens: 1024, decodeTokS: 41.8, durationS: 24.5, hitRate: 0.79 }
+                ]
+                if (maximum) {
+                    var s2 = JSON.parse(JSON.stringify(baseSnap))
+                    s2.name = "llama"; s2.url = "http://llama:8080"; s2.state = "prefill"; s2.tokS = 28.4
+                    var s3 = JSON.parse(JSON.stringify(baseSnap))
+                    s3.name = "cobra"; s3.url = "http://cobra:8080"; s3.state = "idle"; s3.busy = false; s3.tokS = 0
+                    item.selectedIndex = -1
+                    item.snapshots = [baseSnap, s2, s3]
+                } else {
+                    item.selectedIndex = 0
+                    item.snapshots = [baseSnap]
+                }
+            }
         } else if (type === "systems") {
             item.localNodes = error
                 ? [{ label: "Node 1", url: "http://localhost:9100/metrics", status: "offline", error: "Connection refused", cpuPercent: 0, ramPercent: 0, diskPercent: 0, netRxRate: 0, netTxRate: 0, uptimeStr: "-" }]
@@ -741,9 +829,9 @@ Item {
             root.textInputScans = 0
             root.textEditScans = 0
             root.editorCoverage = ({ TextInput: ({}), TextEdit: ({}) })
-            verify(catalog.items.length === 35,
-                   "matrix is tied to all 35 first-party widgets")
-            compare(projections, 346,
+            verify(catalog.items.length === 36,
+                   "matrix is tied to all 36 first-party widgets")
+            compare(projections, 352,
                     "matrix contains every declared size in both orientations")
             compare(root.textScales.length, 4,
                     "matrix carries all four user-facing text scales")
@@ -755,8 +843,8 @@ Item {
                     "matrix carries native and 125 percent output scaling")
             compare(root.metricStates.length, 4,
                     "matrix retains nominal, zero, saturated, and empty metrics")
-            compare(projections * root.textScales.length, 1384,
-                    "bounded pairwise matrix remains 1,384 rendered rows")
+            compare(projections * root.textScales.length, 1408,
+                    "bounded pairwise matrix remains 1,408 rendered rows")
         }
 
         function test_minimum_rendered_type_data() {
@@ -798,8 +886,8 @@ Item {
                     }
                 }
             }
-            compare(projection, 346, "data generator produced every projection")
-            compare(rows.length, 1384, "data generator stayed within its bounded budget")
+            compare(projection, 352, "data generator produced every projection")
+            compare(rows.length, 1408, "data generator stayed within its bounded budget")
             return rows
         }
 

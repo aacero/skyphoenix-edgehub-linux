@@ -1,7 +1,7 @@
 {
   "version": 1,
   "expected": {
-    "widgets": 35,
+    "widgets": 36,
     "presets": 19,
     "orientations": 1
   },
@@ -46,6 +46,7 @@
     {"id": "widget-grafana", "kind": "widget", "source": "wext_grafana_portrait-1x1.png"},
     {"id": "widget-skytonight", "kind": "widget", "source": "wext_skytonight_portrait-1x1.png"},
     {"id": "widget-humblebooks", "kind": "widget", "source": "wext_humblebooks_portrait-1x1.png"},
+    {"id": "widget-strata", "kind": "widget", "source": "wext_strata_landscape-1x1.5.png"},
 
     {"id": "preset-ambient", "kind": "preset", "source": "shellpreset_append_ambient.png"},
     {"id": "preset-analyst", "kind": "preset", "source": "shellpreset_append_analyst.png"},

@@ -77,6 +77,12 @@ Item {
             verify(field("grafana", "yMax") !== null, "yMax")
             verify(field("humblebooks", "category") !== null, "category")
             verify(field("humblebooks", "pollHours") !== null, "pollHours")
+            verify(field("strata", "servers") !== null, "servers")
+            verify(field("strata", "apiKey") !== null, "apiKey")
+            verify(field("strata", "gpuAgentToken") !== null, "gpuAgentToken")
+            verify(field("strata", "pollSec") !== null, "pollSec")
+            verify(field("strata", "showLiveTail") !== null, "showLiveTail")
+            verify(field("strata", "showRequests") !== null, "showRequests")
         }
     }
 }
