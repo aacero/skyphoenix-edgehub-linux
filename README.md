@@ -10,6 +10,7 @@ EdgeHub is a native Linux widget dashboard designed for the Corsair Xeneon Edge 
 
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 [![Release: v1.0.0](https://img.shields.io/badge/release-v1.0.0-blue.svg)](https://github.com/aacero/skyphoenix-edgehub-linux/releases/tag/v1.0.0)
+[![Blog](https://img.shields.io/badge/Blog-The%20Lapsed%20Academic's%20Workbench-58a6ff)](https://aacero.github.io/blog/)
 
 ![EdgeHub running in portrait and landscape beside EdgeHub Manager](docs/marketing-site/assets/release/v1.0.0-beta.1/edgehub-v1.0.0-beta.1-website-hero.png)
 
