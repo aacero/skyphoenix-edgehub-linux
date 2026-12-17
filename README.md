@@ -1,16 +1,24 @@
-# EdgeHub (Linux)
+<div align="center">
+  <a href="https://aacero.github.io/blog/">
+    <img src="docs/media/la-owl.png" alt="The Lapsed Academic's Workbench" width="200">
+  </a>
+
+  <h1>EdgeHub (Linux)</h1>
+
+  <p><strong>Leaving Windows behind? Your Edge can come with you.</strong></p>
+
+  <p>
+    <a href="#license"><img src="https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg" alt="License: MIT OR Apache-2.0"></a>
+    <a href="https://github.com/aacero/skyphoenix-edgehub-linux/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/release-v1.0.0-blue.svg" alt="Release: v1.0.0"></a>
+    <a href="https://aacero.github.io/blog/"><img src="https://img.shields.io/badge/Blog-The%20Lapsed%20Academic's%20Workbench-58a6ff" alt="Blog"></a>
+  </p>
+</div>
 
 > **Forked from**: [`https://github.com/skyphoenix-it/skyphoenix-edgehub-linux.git`](https://github.com/skyphoenix-it/skyphoenix-edgehub-linux.git) (Dual-licensed under MIT / Apache 2.0).
 >
 > This repository is an independent open-source fork of the Xeneon Edge Linux Hub with extended capabilities, including multi-host Prometheus system fleet monitoring, real-time Prometheus and Grafana PromQL vector charting, automatic screen cycling, and enhanced touch interaction.
 
-**Leaving Windows behind? Your Edge can come with you.**
-
 EdgeHub is a native Linux widget dashboard designed for the Corsair Xeneon Edge and selected secondary/portrait touchscreens. No browser, Electron, web server, account or telemetry implementation is required. Broad display and desktop support remains evidence-gated.
-
-[![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
-[![Release: v1.0.0](https://img.shields.io/badge/release-v1.0.0-blue.svg)](https://github.com/aacero/skyphoenix-edgehub-linux/releases/tag/v1.0.0)
-[![Blog](https://img.shields.io/badge/Blog-The%20Lapsed%20Academic's%20Workbench-58a6ff)](https://aacero.github.io/blog/)
 
 ![EdgeHub running in portrait and landscape beside EdgeHub Manager](docs/marketing-site/assets/release/v1.0.0-beta.1/edgehub-v1.0.0-beta.1-website-hero.png)
 
