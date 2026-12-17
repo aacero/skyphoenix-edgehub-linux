@@ -98,7 +98,7 @@ python3 "$REPO/scripts/generate_rust_third_party_notices.py" \
 python3 "$REPO/scripts/generate_debian_copyright.py" \
   --check "$REPO/packaging/debian/copyright"
 printf '%s  %s\n' \
-  b4ae9bdca2899474afb73892c1d8f178257d7f96368241c3c689d8b80bb562f3 \
+  9f28ef99c861bf4551f896260a62513736d067836791c572ec50870cd83e6283 \
   "$REPO/packaging/aur/THIRD_PARTY_NOTICES-RUST.txt" |
   sha256sum --check --strict
 echo "  ok  generated Rust and Debian legal records are current"
