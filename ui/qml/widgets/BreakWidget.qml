@@ -445,14 +445,29 @@ WidgetChrome {
                     }
                 }
             }
-            RowLayout {
+            GridLayout {
                 objectName: "breakTileControls"
-                Layout.alignment: Qt.AlignHCenter; spacing: theme.spacingSm
-                PillButton { implicitHeight: theme.touchTertiary
+                readonly property bool stackButtons:
+                    (breakToggleBtn.implicitWidth + breakResetBtn.implicitWidth + theme.spacingSm)
+                    > Math.max(0, w.width - 2 * w.contentMargins)
+                columns: stackButtons ? 1 : 2
+                columnSpacing: theme.spacingSm
+                rowSpacing: theme.spacingXs
+                Layout.alignment: Qt.AlignHCenter
+                PillButton {
+                    id: breakToggleBtn
+                    Layout.alignment: Qt.AlignHCenter
+                    implicitHeight: theme.touchTertiary
                     label: w.running ? "Pause" : "Resume"; glyph: w.running ? "⏸" : "▶"
-                    onClicked: w.toggleRun() }
-                PillButton { implicitHeight: theme.touchTertiary
-                    label: "Reset"; glyph: "⟲"; tint: w.effAccent; onClicked: w.reset() }
+                    onClicked: w.toggleRun()
+                }
+                PillButton {
+                    id: breakResetBtn
+                    Layout.alignment: Qt.AlignHCenter
+                    implicitHeight: theme.touchTertiary
+                    label: "Reset"; glyph: "⟲"; tint: w.effAccent
+                    onClicked: w.reset()
+                }
             }
             // Momentum: how many breaks acknowledged today.
             Text {

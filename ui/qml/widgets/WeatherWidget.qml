@@ -99,7 +99,8 @@ WidgetChrome {
         var avail = w.height - w.headerHeight - 150 - 3 * theme.spacingSm - theme.touchTertiary
         return Math.max(0, Math.min(w.futureDays, Math.floor(avail / (w.dayRowH + 4))))
     }
-    readonly property real dayColW: Math.max(72, Math.min(w.width * 0.11, 120))
+    readonly property real dayColW: Math.max(72, Math.round(theme.fontLabel * 4.2),
+                                            Math.min(w.width * 0.11, 120))
     readonly property int dayColsFit: {
         if (w.expanded || w.micro || !w.horiz || !w.loaded) return 0
         var avail = w.width - w.nowW - theme.touchTertiary - 3 * theme.spacingSm
@@ -652,9 +653,9 @@ WidgetChrome {
                         horizontalAlignment: w.horiz ? Text.AlignHCenter : Text.AlignRight
                         verticalAlignment: Text.AlignVCenter
                         // Narrow daily columns use a conventional high/low
-                        // stack. Each value remains at the active type floor
-                        // instead of squeezing a slash-separated line below it.
-                        fontSizeMode: w.horiz ? Text.FixedSize : Text.HorizontalFit
+                        // stack and allow HorizontalFit down to fontMinimum so
+                        // high text scales never overflow the column width.
+                        fontSizeMode: Text.HorizontalFit
                         minimumPixelSize: theme.fontMinimum
                         elide: w.horiz ? Text.ElideNone : Text.ElideRight
                         Layout.fillWidth: !w.horiz

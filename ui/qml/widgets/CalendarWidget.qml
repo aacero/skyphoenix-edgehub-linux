@@ -273,9 +273,10 @@ WidgetChrome {
         theme.fontMinimum, Math.min(rowH * 0.34, theme.fontTitle))
     readonly property real eventWhenPixelSize: Math.max(
         theme.fontMinimum, Math.min(rowH * 0.28, theme.fontLabel))
-    // Narrow agenda columns spend a second line on the event title. The full
-    // source title remains the Text value and the row's accessible name.
-    readonly property bool wrapEventTitles: width < theme.fontTitle * 20
+    // Narrow agenda columns (including 0.5x1 portrait at textScale=1.0) spend
+    // a second line on the event title. The full source title remains the Text
+    // value and the row's accessible name.
+    readonly property bool wrapEventTitles: width < theme.fontTitle * 24
     readonly property int eventTitleLines: wrapEventTitles ? 2 : 1
     TextMetrics {
         id: eventTitleMetrics

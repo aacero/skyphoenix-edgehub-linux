@@ -892,12 +892,15 @@ WidgetChrome {
             Rectangle {
                 id: heroCard
                 anchors.fill: parent
+                implicitHeight: Math.max(w.roomy ? 86 : 64,
+                                         heroInnerRow.implicitHeight + theme.spacingSm * 2)
                 radius: theme.radiusSm
                 color: theme.cardBackgroundAlt
                 border.color: Qt.rgba(w.verdictAccent.r, w.verdictAccent.g, w.verdictAccent.b, 0.35)
                 border.width: 1
 
                 RowLayout {
+                    id: heroInnerRow
                     anchors.fill: parent
                     anchors.margins: theme.spacingSm
                     spacing: theme.spacingSm
@@ -924,13 +927,15 @@ WidgetChrome {
                             Layout.fillWidth: true
                         }
 
-                        RowLayout {
+                        Flow {
+                            id: heroBadgesFlow
+                            Layout.fillWidth: true
                             spacing: 6
                             visible: w.cloudLoaded
 
                             Rectangle {
-                                Layout.preferredHeight: 18
-                                Layout.preferredWidth: avgText.implicitWidth + 8
+                                height: Math.max(18, avgText.implicitHeight + 2)
+                                width: Math.min(avgText.implicitWidth + 8, heroBadgesFlow.width)
                                 radius: 4
                                 color: Qt.rgba(theme.textSecondary.r, theme.textSecondary.g, theme.textSecondary.b, 0.15)
                                 Text {
@@ -945,8 +950,8 @@ WidgetChrome {
                             Rectangle {
                                 id: tempBadge
                                 visible: w.cloudLoaded && (w.currentTempC !== 0 || w.minTempC !== 0 || w.currentTempF !== 0)
-                                Layout.preferredHeight: 18
-                                Layout.preferredWidth: tempContentRow.implicitWidth + 10
+                                height: Math.max(18, tempContentRow.implicitHeight + 2)
+                                width: Math.min(tempContentRow.implicitWidth + 10, heroBadgesFlow.width)
                                 radius: 4
                                 color: tempBadgeHover.containsMouse ? theme.cardBackgroundHover : Qt.rgba(theme.textSecondary.r, theme.textSecondary.g, theme.textSecondary.b, 0.15)
                                 border.color: tempBadgeHover.containsMouse ? theme.cardBorder : "transparent"
@@ -987,8 +992,8 @@ WidgetChrome {
                             Rectangle {
                                 id: dewBadge
                                 visible: w.cloudLoaded && (w.dewRisk === "high" || w.dewRisk === "frost" || (w.dewRisk === "moderate" && heroCard.width >= 560))
-                                Layout.preferredHeight: 18
-                                Layout.preferredWidth: dewBadgeTxt.implicitWidth + 8
+                                height: Math.max(18, dewBadgeTxt.implicitHeight + 2)
+                                width: Math.min(dewBadgeTxt.implicitWidth + 8, heroBadgesFlow.width)
                                 radius: 4
                                 color: (w.dewRisk === "frost") ? Qt.rgba(0, 210, 255, 0.18)
                                      : (w.dewRisk === "high") ? Qt.rgba(255, 152, 0, 0.18)
@@ -1015,7 +1020,9 @@ WidgetChrome {
                                 font.pixelSize: theme.fontMinimum
                                 color: w.verdictAccent
                                 wrapMode: Text.WordWrap
-                                Layout.fillWidth: true
+                                width: Math.min(implicitWidth, heroBadgesFlow.width)
+                                height: Math.max(18, contentHeight)
+                                verticalAlignment: Text.AlignVCenter
                             }
 
                             Text {
@@ -1023,6 +1030,10 @@ WidgetChrome {
                                 text: "· " + (w.loading ? "Updating…" : ("Updated " + w.lastSuccessStr))
                                 font.pixelSize: theme.fontMinimum
                                 color: theme.textTertiary
+                                wrapMode: Text.WordWrap
+                                width: Math.min(implicitWidth, heroBadgesFlow.width)
+                                height: Math.max(18, contentHeight)
+                                verticalAlignment: Text.AlignVCenter
                             }
                         }
                     }
@@ -1646,7 +1657,9 @@ WidgetChrome {
                     visible: w.showClouds
                     sourceComponent: heroCardComp
                     Layout.fillWidth: true
-                    Layout.preferredHeight: w.roomy ? 88 : 72
+                    Layout.preferredHeight: item
+                        ? Math.max(w.roomy ? 88 : 72, item.implicitHeight)
+                        : (w.roomy ? 88 : 72)
                 }
 
                 Loader {
@@ -1706,7 +1719,9 @@ WidgetChrome {
                 visible: w.showClouds
                 sourceComponent: heroCardComp
                 Layout.fillWidth: true
-                Layout.preferredHeight: w.roomy ? 86 : 64
+                Layout.preferredHeight: item
+                    ? Math.max(w.roomy ? 86 : 64, item.implicitHeight)
+                    : (w.roomy ? 86 : 64)
             }
 
             Loader {

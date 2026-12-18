@@ -30,14 +30,41 @@ WidgetChrome {
     Accessible.name: title
     Accessible.description: w.errText.length ? w.errText : (w.formattedLatest + " " + w.effectiveUnit)
 
+    readonly property string microValueLabel:
+        w.formattedLatest + (w.effectiveUnit.length ? (" " + w.effectiveUnit) : "")
+    readonly property bool showMicroValue:
+        w.micro && !w.expanded && (w.dataPoints.length > 0 || w.errText.length === 0)
+    // Keep the micro readout inline in the header when it fits beside the
+    // title; on narrow/scaled micro cards move it into the body so neither the
+    // title nor the value truncates.
+    readonly property bool inlineMicroHeader: w.showMicroValue
+        && (w.width - 2 * w.contentMargins - (w.big ? 30 : 26)
+            - 2 * theme.spacingSm - 28 - grafanaMicroValueMetrics.advanceWidth)
+           >= grafanaTitleMetrics.advanceWidth + 4
+
+    TextMetrics {
+        id: grafanaTitleMetrics
+        font.pixelSize: theme.fontTitle
+        font.weight: Font.DemiBold
+        font.family: theme.fontDisplay
+        text: w.titleOverride.length ? w.titleOverride : w.title
+    }
+    TextMetrics {
+        id: grafanaMicroValueMetrics
+        font.pixelSize: Math.max(theme.fontMinimum, 18)
+        font.family: theme.fontDisplay
+        font.weight: Font.Bold
+        text: w.microValueLabel
+    }
+
     headerRightItem: [
         RowLayout {
-            visible: w.micro && !w.expanded && (w.dataPoints.length > 0 || w.errText.length === 0)
+            visible: w.inlineMicroHeader
             spacing: 4
             Layout.rightMargin: 28
             Text {
                 objectName: "grafanaMicroValueText"
-                text: w.formattedLatest + (w.effectiveUnit.length ? (" " + w.effectiveUnit) : "")
+                text: w.microValueLabel
                 color: w.statusColor
                 font.pixelSize: Math.max(theme.fontMinimum, 18)
                 font.family: theme.fontDisplay
@@ -382,6 +409,22 @@ WidgetChrome {
             anchors.fill: parent
             spacing: w.expanded ? 10 : 4
             visible: w.dataPoints.length > 0 || (w.errText.length === 0)
+
+            // Micro readout fallback when the header is too narrow to hold
+            // both the title and inline value without truncating.
+            Text {
+                objectName: "grafanaMicroBodyValueText"
+                visible: w.showMicroValue && !w.inlineMicroHeader
+                Layout.fillWidth: true
+                text: w.microValueLabel
+                color: w.statusColor
+                font.pixelSize: Math.max(theme.fontMinimum, 18)
+                font.family: theme.fontDisplay
+                font.weight: Font.Bold
+                fontSizeMode: Text.HorizontalFit
+                minimumPixelSize: theme.fontMinimum
+                elide: Text.ElideRight
+            }
 
             // Top Telemetry Header (Compact Tile)
             RowLayout {

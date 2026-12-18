@@ -132,12 +132,19 @@ def read_public_version(readme: str) -> str:
 
 
 def read_badge_version(readme: str) -> str:
-    matches = re.findall(
+    md_matches = re.findall(
         rf"\[!\[Release: ({VERSION_PATTERN})\]\([^)]*\)\]"
         rf"\(https://github\.com/(?:skyphoenix-it|aacero)/skyphoenix-edgehub-linux/"
         rf"releases/tag/({VERSION_PATTERN})\)",
         readme,
     )
+    html_matches = re.findall(
+        rf'<a\s+href="https://github\.com/(?:skyphoenix-it|aacero)/skyphoenix-edgehub-linux/'
+        rf'releases/tag/({VERSION_PATTERN})">\s*'
+        rf'<img\s+[^>]*alt="Release: ({VERSION_PATTERN})"[^>]*>\s*</a>',
+        readme,
+    )
+    matches = md_matches + [(alt, tag) for tag, alt in html_matches]
     if len(matches) != 1 or matches[0][0] != matches[0][1]:
         raise AssertionError(
             "README.md must contain one exact release badge linked to its tag"
